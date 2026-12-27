@@ -51,22 +51,7 @@ app.post("/students", (req, res) => {
         });
     });
 });
-app.post("/students", (req, res) => {
-    const { name, email, age, course, phone } = req.body;
 
-    const sql = "INSERT INTO students (name, email, age, course, phone) VALUES (?, ?, ?, ?, ?)";
-
-    db.query(sql, [name, email, age, course, phone], (err, result) => {
-        if (err) {
-            return res.status(500).json({ error: err.message });
-        }
-
-        res.status(201).json({
-            message: "Student Registered Successfully!",
-            studentId: result.insertId
-        });
-    });
-});
 app.put("/students/:id", (req, res) => {
     const { name, email, age, course, phone } = req.body;
     const id = req.params.id;
