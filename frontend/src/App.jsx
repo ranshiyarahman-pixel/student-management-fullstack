@@ -8,12 +8,13 @@ function App() {
     email: "",
     age: "",
     course: "",
+    phone: "",
   });
   const [editingId, setEditingId] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/students")
+    fetch("http://https://student-management-fullstack-le09.onrender.com/students")
         .then((response) => response.json())
         .then((data) => {
             setStudents(data);
@@ -37,8 +38,8 @@ function App() {
 
     try {
         const url = editingId
-            ? `http://localhost:5000/students/${editingId}`
-            : "http://localhost:5000/students";
+            ? `http://https://student-management-fullstack-le09.onrender.com/students/${editingId}`
+            : "http://https://student-management-fullstack-le09.onrender.com/students";
 
         const response = await fetch(url, {
             method: editingId ? "PUT" : "POST",
@@ -57,7 +58,7 @@ function App() {
 
         alert(editingId ? "Student Updated Successfully!" : "Student Registered Successfully!");
 
-        const updatedResponse = await fetch("http://localhost:5000/students");
+        const updatedResponse = await fetch("http://https://student-management-fullstack-le09.onrender.com/students");
         const updatedStudents = await updatedResponse.json();
 
         setStudents(updatedStudents);
@@ -67,7 +68,8 @@ function App() {
             name: "",
             email: "",
             age: "",
-            course: ""
+            course: "",
+            phone: ""
         });
 
     } catch (error) {
@@ -83,14 +85,15 @@ const handleEdit = (student) => {
         name: student.name,
         email: student.email,
         age: student.age,
-        course: student.course
+        course: student.course,
+        phone: student.phone || ""
     });
 };
 
   const handleDelete = async (id) => {
     try {
         const response = await fetch(
-            `http://localhost:5000/students/${id}`,
+            `http://https://student-management-fullstack-le09.onrender.com/students/${id}`,
             {
                 method: "DELETE"
             }
@@ -102,7 +105,7 @@ const handleEdit = (student) => {
         }
 
         const updatedResponse = await fetch(
-            "http://localhost:5000/students"
+            "http://https://student-management-fullstack-le09.onrender.com/students"
         );
 
         const updatedStudents = await updatedResponse.json();
@@ -155,6 +158,14 @@ const filteredStudents = students.filter((student) =>
           value={form.course}
           onChange={handleChange}
         />
+
+        <input
+          name="phone"
+          type="tel"
+          placeholder="Phone Number"
+          value={form.phone}
+          onChange={handleChange}
+        />  
 
         <button type="submit">{editingId ? "Update Student" : "Add Student"}</button>  
       </form>
