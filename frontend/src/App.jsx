@@ -14,7 +14,7 @@ function App() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetch("http://https://student-management-fullstack-le09.onrender.com/students")
+    fetch("https://student-management-fullstack-le09.onrender.com/students")
         .then((response) => response.json())
         .then((data) => {
             setStudents(data);
@@ -38,8 +38,8 @@ function App() {
 
     try {
         const url = editingId
-            ? `http://https://student-management-fullstack-le09.onrender.com/students/${editingId}`
-            : "http://https://student-management-fullstack-le09.onrender.com/students";
+            ? `https://student-management-fullstack-le09.onrender.com/students/${editingId}`
+            : "https://student-management-fullstack-le09.onrender.com/students";
 
         const response = await fetch(url, {
             method: editingId ? "PUT" : "POST",
@@ -58,7 +58,7 @@ function App() {
 
         alert(editingId ? "Student Updated Successfully!" : "Student Registered Successfully!");
 
-        const updatedResponse = await fetch("http://https://student-management-fullstack-le09.onrender.com/students");
+        const updatedResponse = await fetch("https://student-management-fullstack-le09.onrender.com/students");
         const updatedStudents = await updatedResponse.json();
 
         setStudents(updatedStudents);
@@ -93,7 +93,7 @@ const handleEdit = (student) => {
   const handleDelete = async (id) => {
     try {
         const response = await fetch(
-            `http://https://student-management-fullstack-le09.onrender.com/students/${id}`,
+            `https://student-management-fullstack-le09.onrender.com/students/${id}`,
             {
                 method: "DELETE"
             }
@@ -105,7 +105,7 @@ const handleEdit = (student) => {
         }
 
         const updatedResponse = await fetch(
-            "http://https://student-management-fullstack-le09.onrender.com/students"
+            "https://student-management-fullstack-le09.onrender.com/students"
         );
 
         const updatedStudents = await updatedResponse.json();
